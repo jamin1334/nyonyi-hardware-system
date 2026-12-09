@@ -1,0 +1,57 @@
+HARDWARE SHOP XAMPP REPAIR NOTES
+===============================
+
+This update preserves the existing database during a normal upgrade. Do not use RESET AND INSTALL HARDWARE SHOP or reset.php unless you intentionally want to erase data.
+
+Changes in this repair build:
+- Preserved the existing business identity/appearance customization form, currency/tax defaults, logo upload, color/sidebar/corner styling, receipt footer, print watermark/logo watermark/stamp settings, and saved print templates.
+- Made the minimum password length administrator-configurable from 1 to 256 characters. The policy is saved in the shared database and enforced by PHP when passwords are changed or new/changed user passwords are saved. The default minimum is 1 until the administrator sets a policy; use a stronger minimum for real business accounts.
+- Fixed server-side permission checks so both Administrator roles can save operational data and system settings, while primary System Administrator account protections remain in the save handler.
+- Made department access grants enable add/edit operations for the selected department, including product, sales, purchase, customer, supplier, expense, return and stocktake workflows. Product purchase cost and selling price changes remain separately protected by the approved price-change permission.
+- Made account page/action grants save together with the user record; selecting no department means no department access rather than silently falling back to role defaults.
+- Fixed rejected-save behavior so failed API writes are surfaced and the in-memory view reloads server state rather than pretending the record was saved.
+- Fixed approval/re-approval of deletion requests and added request-aware delete actions to sales/invoices, returns/stock-loss and stocktake records.
+- Added stock-aware reversal for deleting purchases, sales, returns/stock-loss and stocktakes, plus corresponding undo logic. Unsafe reversals are blocked rather than silently making stock negative.
+- Enforced server-side department read permissions, kept each user's permission requests private, filtered messages and recovery data, and protected existing audit entries unless the dedicated edit-audit permission is granted. Hidden data is merged back on saves so a user cannot erase another department's records by saving a filtered view.
+- Fixed customer and supplier payment allocation so customer-department users can record customer repayments and supplier-department users can record supplier payments without needing full sales/purchases edit access; matching payment records are required for paid-amount increases.
+- Added per-record print controls for products, purchases, expenses, customers, suppliers, returns/stock-loss and stocktakes; added a full stocktake edit/profile form.
+- Corrected the backup screen wording: OneDrive backups include password hashes needed for account recovery, but not plaintext passwords, OAuth tokens, or database connection secrets.
+
+Validation performed:
+- PHP syntax checks passed for all seven PHP files.
+- JavaScript syntax checks passed for all extracted inline script blocks.
+- Full live integration tests could not be run in this build environment because PDO MySQL, cURL, and ZipArchive extensions and a running MariaDB service are unavailable here. Test on your XAMPP installation with sample data before production use, especially concurrent edits, stock reconciliation after deletion/undo, and OneDrive upload/restore.
+
+ADDITIONAL DEPARTMENT WORKFLOW REPAIRS (October 2026)
+---------------------------------------------------
+- Added a Deleted Items / Undo table on the Permission Requests screen. Users with the approved delete-records permission (and administrators) can restore items; restore attempts are checked server-side. The recovery entry records the collection, record, timestamp, and deleting account.
+- Added direct delete-to-recovery actions for products, sales, purchases, customers, suppliers, expenses, returns/stock-loss and stocktakes. Sales, purchases, returns and stocktake deletion/restore applies the inverse stock movement so on-hand quantity remains consistent with the transaction history.
+- Added stronger text contrast and removed the “Local XAMPP server • Shared MariaDB database” ribbon text. Non-critical pending-request notification banners are suppressed; validation and save-error messages remain so failures are not hidden.
+- Added explicit product/stock filters for product name/code, category and stock status; purchase filters for reference/product/supplier and date range; customer and supplier filters for name and related transaction date range; expense filters for date and category/description/recorded user; returns filters for date, type, product/reference/reason; and stocktake filters for date, product/reason/user and stock difference.
+- Purchase history now has an “Edit all” action that loads all purchase fields into the purchase form and recalculates stock using the old and new purchase quantities.
+- Messages now require a named recipient and subject, show sender/receiver roles and timestamps, and allow the sender to edit or delete their sent message. Existing “all users” messages are no longer shown to non-senders.
+- Added user-account profile printing. User account deletion remains administrator-only; the primary administrator cannot be deleted.
+- Updated server-side restore checks so a user with the approved delete-records permission can restore a matching deleted product or other department record without bypassing the recovery-bin check.
+
+Remaining limitations / validation:
+- QR codes that open a selected record's print preview are not included in this repair pass. Generating reliable QR links for other devices requires a configured LAN base URL and a local QR encoder; this should be completed separately rather than using an external QR service that could expose business URLs.
+- This environment does not have PDO MySQL or a running MariaDB service, so live XAMPP login, multi-user persistence, database backup/restore, and stock movement behavior could not be end-to-end tested here. Run the included sample-data checks on a backed-up test database before production.
+
+
+FOLLOW-UP UPDATE (October 2026)
+--------------------------------
+- Added a Print Selected Report action. It prints the currently applied date range, summary figures, and the currently displayed sales-by-product report rows.
+- Added record-print actions for purchases, customers, suppliers, expenses, products, returns/stock loss, and stock adjustments; sales already have invoice/receipt printing.
+- Permission request lists are shown to administrators and managers who have the approved request-review permission. Other users see only requests belonging to their own account. Approval/rejection actions are hidden from unauthorized users and checked again in the UI; server-side permission checks remain authoritative.
+- Product deletion and sales deletion use the existing Delete / Deleted Items recovery workflow and require delete authorization.
+- PHP lint passed for all PHP files; Node syntax checks passed for the inline JavaScript blocks. Live MariaDB/browser multi-user integration still requires testing in XAMPP.
+
+
+UPDATE 2026-10-20 — PRODUCT/STOCK DELETE, EXPENSE EDIT, REQUEST PRIVACY
+- Added a reliable product Delete action for users with administrator or approved delete-records rights.
+- Ensured stock adjustment rows expose Delete when authorized, and removed duplicate Print buttons in product and stock tables.
+- Added an Edit action to expense rows; it opens the expense editor and preserves date/name/category/amount/method/description/notes fields.
+- Permission request lists are administrator-only for cross-user viewing. Non-administrators receive only their own requests; server-side request authorization is also restricted so non-admin users cannot decide or alter other users’ requests.
+- Purchase rows retain Edit all and Delete / recovery workflow. The edit form updates the purchase transaction and reconciles stock.
+- Existing database is not reset by these file changes. Back up the database before deploying.
+- Syntax validation performed: PHP lint passed for api.php; Node syntax check passed for inline JavaScript. Live XAMPP/MariaDB workflow testing is still required.

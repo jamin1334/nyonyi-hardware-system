@@ -1,0 +1,15 @@
+ONLINE HOSTING PREPARATION
+
+This package remains usable on XAMPP locally and can be deployed to a compatible PHP + MySQL/MariaDB web host. It has NOT been published to the internet.
+
+Before making it public:
+1. Choose a hosting provider that supports the PHP version required by this project, MySQL/MariaDB, HTTPS, and writable private storage.
+2. Create a production database and a dedicated database user with only the permissions the application needs.
+3. Upload the application files to the hosting account's web root. Keep config.php and private backups outside the public web root wherever the host permits. Never publish real database credentials.
+4. Create config.php from config.example.php and enter the production database details and a long, unique password. Do not reuse XAMPP credentials.
+5. Import schema.sql / use the documented installer only as required for the first setup. Immediately remove or disable install.php and reset.php before public launch.
+6. Enable HTTPS, configure automatic database and file backups, and test restore procedures.
+7. Create the administrator account, change all default credentials, test user roles and permissions, and verify that backups and uploaded images are not publicly browseable.
+8. Test sales, purchases, stock updates, expiry alerts, receipt printing, logo display, and concurrent logins on the live host before relying on it.
+
+Do not expose a development XAMPP computer directly to the public internet. Actual publication requires a hosting account/domain and production database credentials, which are not included in this package.

@@ -1,0 +1,21 @@
+Hardware Shop XAMPP - Update notes
+
+This update starts from the previously supplied HardwareShop_XAMPP_ProductStock_ExpenseRequests_Fix.zip.
+
+Changes in this update:
+- Purchase history actions are consolidated to one Edit, one Delete (when authorized), and one Print action.
+- Purchase edit form loads the stored reference, date, supplier/contact details, product, unit, quantity, cost and amount paid. Saving uses the existing purchase edit handler to reconcile stock and update the record.
+- Sales & Billing history now shows Print, Edit and Delete (subject to the existing delete permission) and no longer displays the legacy Void action.
+- Sale editing is limited to administrators or users with an explicit Edit Sales permission. It edits date, amount paid and payment method; item lines and stock quantities are not changed by this quick-edit workflow.
+- Customer and supplier rows have a single Edit and Print action, plus authorized Delete. Supplier rows link back to matching purchase history; choosing a supplier on the purchase form fills the supplier's name/contact fields.
+- Print layouts use the configured company logo, name, address, contact details, improved typography, table styling and signature lines. Sales invoices use the same branded layout.
+- Responsive action spacing, keyboard focus visibility and table overflow styling improved.
+
+Data safety:
+- No installer reset or database-clearing operation was run while preparing this ZIP.
+- Back up the current database and application files before replacing files on an existing installation.
+
+Validation performed here:
+- JavaScript syntax check passed (Node.js --check on extracted inline scripts).
+- PHP syntax checks passed for api.php, config.php and install.php.
+- Live XAMPP/MariaDB, browser interaction, multi-user permission and printer testing must still be performed on the target computer. This package should be tested on a copy/backup before production use.

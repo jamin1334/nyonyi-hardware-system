@@ -1,0 +1,21 @@
+Hardware Shop XAMPP — Action Buttons / Printing / Image Upload Update
+
+Changes in this update
+- Sales & Billing, Purchases, Customers & Debts, and Expenses use a single consistent row action set: Edit, Profile, Delete (when the current user is authorized), and Print.
+- Duplicate row action labels are removed from department tables after rendering.
+- Row Print buttons print only the selected sale, purchase, customer, or expense record by opening its dedicated print document and invoking the browser print dialog; they do not print the full table/list.
+- Purchase Profile opens one read-only record form instead of accidentally opening two profile dialogs.
+- Product table duplicate Profile and Print buttons are removed while preserving the existing Edit/Delete/other actions.
+- Product image, company logo, and user-photo file inputs share the same browser accept list and a 5 MB client-side size limit.
+
+Data and security
+- This update does not reset or migrate the database.
+- Delete remains hidden unless the signed-in user is authorized by the existing application permission checks.
+- Client-side file checks improve usability but are not a substitute for server-side validation.
+
+Validation performed
+- All inline JavaScript extracted from index.html passed Node.js syntax checking.
+- All PHP files passed `php -l` syntax checks.
+- ZIP integrity checked after packaging.
+
+Please test on your XAMPP instance before production use, especially the edit-save flows and print dialog behavior in your preferred browser. This environment cannot perform a live MariaDB / multi-user browser test.

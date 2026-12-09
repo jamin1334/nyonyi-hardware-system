@@ -1,0 +1,8 @@
+Hardware Shop update — December 2026
+
+1. Automatic product codes: blank product codes are generated from product-name initials (up to five letters) and a unique four-digit sequence, e.g. PC-0001. Existing codes and manually entered codes are preserved.
+2. Receipts/invoices: product brand is printed below the product name when the brand field is populated.
+3. Data entry: ordinary text inputs and textareas are converted to Title Case when focus leaves the field. Email, username, password, URL, phone, date, numeric, barcode and product-code fields are excluded.
+4. Hosting: added a production deployment and security checklist. This package is not itself published; a domain, hosting account, production database and deployment credentials/approval are needed. Do not expose XAMPP/phpMyAdmin/MariaDB directly to the public internet.
+
+Testing: verify JavaScript syntax, PHP syntax, ZIP integrity. Browser workflow, live database migration, payment reconciliation, cloud hosting and remote multi-user load tests require a configured test/production environment and have not been performed.

@@ -1,0 +1,23 @@
+HARDWARE SHOP XAMPP — OCTOBER 24, 2026 UPDATE
+================================================
+
+Changes in this package
+- Returns and stock-loss rows now have a print action with company branding and the preparer identity.
+- Sales invoice printing uses a receipt/invoice layout with company logo, item lines, totals, paid/balance/change amounts, watermark, and “Prepared by” name and role.
+- Sales Edit opens a proper form instead of browser prompts. It edits date, customer, amount paid, payment method and notes. Line items/total are intentionally locked to avoid stock/accounting corruption.
+- Expense Edit opens a form for date, category, amount, payment method, beneficiary full name and phone, description and notes.
+- Administrators can disapprove an approved permission request to restore the saved previous permission state when a snapshot exists.
+- Dashboard Add Product action opens the product creation form directly.
+- Brighter hover/focus states improve discoverability.
+- Image inputs accept common image extensions and allow files up to 5 MB at the UI level. Some phone image formats (HEIC/HEIF/AVIF/TIFF) may not render in all browsers; convert to PNG/JPG if preview fails.
+- Added password security guidance in User Accounts. Existing passwords are not viewable because they are stored as one-way hashes. Administrators can set a new password; the application must not store or reveal plaintext passwords.
+
+Upgrade/data safety
+- This is an application-file update. It does not intentionally reset or erase the existing MariaDB database.
+- Back up the database before replacing files. Preserve config.php.
+- For larger image data and backups, open the active XAMPP php.ini and set post_max_size=64M, upload_max_filesize=16M, and memory_limit=256M; restart Apache after saving. Ensure MariaDB app_state can store the JSON state.
+- Keep XAMPP restricted to a trusted local network.
+
+Validation
+- PHP syntax lint and JavaScript syntax checks are run when packaging.
+- This environment cannot run your actual XAMPP/MariaDB instance, browser/mobile upload workflow, or printer; those require a local acceptance test before live use.

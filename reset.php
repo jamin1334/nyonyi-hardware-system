@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/common.php';
+hs_headers();hs_session();
+if(!in_array($_SERVER['REMOTE_ADDR']??'', ['127.0.0.1','::1'],true)){http_response_code(403);exit('For safety, reset can be run only on the server computer.');}
+$error='';$done=false;
+if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
+  try{
+    $u=hs_current_user(true);if(($u['role']??'')!=='system_admin')throw new RuntimeException('Only the System Administrator can reset the whole system.');
+    $body=$_POST;$confirm=(string)($body['confirm']??'');$password=(string)($body['password']??'');
+    if($confirm!=='ERASE ALL DATA')throw new RuntimeException('Confirmation phrase did not match.');
+    $st=hs_db()->prepare('SELECT password_hash FROM auth_users WHERE id=?');$st->execute([$u['id']]);$row=$st->fetch();if(!$row||!password_verify($password,$row['password_hash']))throw new RuntimeException('Current administrator password is incorrect.');
+    $pdo=hs_db();$pdo->beginTransaction();$pdo->exec("UPDATE app_state SET state_json='null',revision=revision+1 WHERE id=1");$pdo->exec("DELETE FROM auth_users WHERE id <> 'admin-default'");$pdo->prepare('UPDATE auth_users SET username=?,name=?,role=?,active=1,password_hash=?,must_change_password=1,failed_attempts=0,locked_until=NULL WHERE id=?')->execute(['admin','System Administrator','system_admin',password_hash('54321',PASSWORD_DEFAULT),'admin-default']);$pdo->commit();$_SESSION=[];session_destroy();$done=true;
+  }catch(Throwable $e){if(isset($pdo)&&$pdo instanceof PDO&&$pdo->inTransaction())$pdo->rollBack();$error=$e->getMessage();}
+}
+?><!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reset Hardware Shop</title><style>body{font:16px Arial;background:#f3f6fb;color:#172033;padding:24px}.box{max-width:650px;margin:5vh auto;background:white;padding:26px;border-radius:14px}.warning{background:#fff0cf;padding:12px;border-radius:8px}.err{color:#a11;background:#ffe8e8;padding:12px}.ok{background:#e4f8ec;padding:12px}input{box-sizing:border-box;width:100%;padding:11px;margin:6px 0 14px;border:1px solid #ccd3df;border-radius:8px}button{background:#b42318;color:white;padding:12px 16px;border:0;border-radius:8px;font-weight:bold}</style><div class="box"><h1>Reset Hardware Shop data</h1><p class="warning"><b>Destructive action:</b> this permanently removes all products, customers, sales, purchases, expenses, messages, permissions, and audit history. It also disables all staff accounts and resets the primary administrator password to <code>54321</code>. A fresh password must be chosen on the next login. Make a backup first if anything must be retained.</p><?php if($done):?><p class="ok">System data reset. Sign in at <a href="index.html">Hardware Shop</a> with username <b>admin</b> and password <b>54321</b>, then immediately choose a new password.</p><?php else:?><?php if($error!==''):?><p class="err"><?=htmlspecialchars($error,ENT_QUOTES,'UTF-8')?></p><?php endif;?><form method="post"><label>Current System Administrator password</label><input type="password" name="password" required autocomplete="current-password"><label>Type ERASE ALL DATA to confirm</label><input name="confirm" required autocomplete="off"><button>Erase all business data and reset administrator</button></form><?php endif;?></div></html>

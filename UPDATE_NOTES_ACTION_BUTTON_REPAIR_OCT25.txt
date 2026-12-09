@@ -1,0 +1,21 @@
+Hardware Shop action button repair update
+
+Changes in this update:
+- Standardizes the Sales & Billing, Purchases, Expenses, Customers, Suppliers, and Returns/Stock Loss action columns to one Edit, Profile, Delete, and Print button per displayed record.
+- Replaces prompt-based editing for sales, purchases, and expenses with an in-page form modal.
+- Expense form includes date, category, amount, payment method, description, beneficiary name, and telephone.
+- Purchase edit updates purchase quantity/cost/paid/date/supplier and reconciles the product stock quantity.
+- Sales edit updates date, customer, amount paid, and payment method; sale items and total are not changed by this form.
+- Profile opens a read-only form for the selected record.
+- Print targets the selected record. Sales uses the existing invoice printer; purchase, expense, contact, and return records use a selected-record print page.
+- Adds Print actions to Returns & Stock Loss.
+
+Upgrade:
+1. Back up the database and application directory.
+2. Replace application files from this package while preserving your local config.php and database.
+3. Hard-refresh the browser (Ctrl+F5).
+4. Test with sample transactions before production use.
+
+Notes:
+- Actions continue to rely on the application's existing permissions and save mechanism.
+- Syntax checks are not a substitute for live MariaDB/browser workflow testing.

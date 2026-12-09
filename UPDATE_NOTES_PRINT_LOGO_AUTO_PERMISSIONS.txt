@@ -1,0 +1,21 @@
+Hardware Shop XAMPP update - October 2026
+
+Changes in this update
+1. Sales & Billing receipt printing is restored to the earlier simple receipt/invoice layout. The universal watermark/stamp overlay is skipped for this legacy receipt layout; other department printouts keep their existing stamp behavior.
+2. Customization logo upload accepts image/* and common image extensions (PNG, JPG/JPEG/JFIF, GIF, WebP, BMP, SVG, AVIF, HEIC/HEIF, TIFF, ICO, APNG). The selected image is previewed before saving. The upload limit is 2 MB to keep browser storage reliable.
+3. The company logo is stored in the business settings JSON. Full JSON backups include the settings object, so the uploaded logo is included in backup/restore.
+4. Product & Stock rows are normalized to exactly one Profile button. It opens a read-only product profile form.
+5. Approved department permission requests automatically grant the requested View/Add/Edit/Delete action and View access needed to navigate to that department. The signed-in user's permission state is refreshed in the background approximately every 10 seconds, without requiring a logout.
+6. User Accounts, Customization, Backup & Restore, and Print Designer remain administrator-only. This prevents a general department request from granting privileged system administration.
+
+Data safety
+- No database reset or destructive migration is included.
+- Back up the existing MariaDB database before replacing application files.
+- Keep config.php and your current database credentials when upgrading.
+- The uploaded logo is embedded in the JSON state; keep it under 2 MB and retain a backup after changing it.
+
+Validation performed in this package build
+- All PHP files passed `php -l`.
+- JavaScript blocks extracted from the HTML passed `node --check`.
+- Permission grant logic was tested for granular Edit approval and for keeping Customization administrator-only.
+- Live browser printing, image previews across every browser-supported format, and multi-computer MariaDB workflows still require testing on the target XAMPP installation.

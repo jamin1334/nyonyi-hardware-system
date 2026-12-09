@@ -1,0 +1,15 @@
+Hardware Shop XAMPP — Product/Expense Profiles and Permission Requests
+
+Changes in this update:
+- Product row Profile action now opens an on-screen product profile form with product code, category, stock levels, price, supplier, units, and description. It no longer launches a print window from the Profile button.
+- Expense Profile now opens a consistent on-screen read-only form showing beneficiary name and telephone, amount, date, category, payment method, notes, and recorded-by details.
+- Expense Edit continues to open the editable expense form; successful save validates amount and beneficiary, persists the changed fields through the existing save path, and refreshes the list.
+- Permission Requests is reachable for every signed-in user even when their department matrix does not grant access to the requested department.
+- Permission requests now specify the requested action: View/access, Add, Edit, or Delete. The action is stored with each request and displayed in the request list.
+- Existing records and configuration are retained. No database reset or schema deletion is performed.
+
+Validation:
+- PHP lint passed for api.php, install.php, and common.php.
+- Node syntax checks passed for all embedded JavaScript blocks in index.html.
+- ZIP integrity was checked after packaging.
+- Live MariaDB/browser multi-user behavior cannot be verified in this build environment; test on the target XAMPP installation before production use.

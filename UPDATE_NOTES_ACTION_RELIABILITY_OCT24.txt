@@ -1,0 +1,22 @@
+Hardware Shop XAMPP - Department Action Reliability Update
+
+Changes in this update:
+- Normalized the per-record action buttons in Products, Sales & Billing, Purchases, Expenses, Customers, Suppliers, Returns & Stock Loss, and Stock Adjustments.
+- Profile actions open a read-only record profile for the selected item.
+- Edit actions call the department-specific edit form (product editor, sale edit modal, purchase edit form, expense edit modal, or contact editor).
+- Print actions print the selected record, not the whole list.
+- Delete actions use the existing permission-aware delete/recovery workflow.
+- Permission Requests shows all requests only to administrators; other signed-in users see only their own requests.
+- Pending requests have Approve and Reject controls. Approved requests have a Disapprove / Restore restrictions control. Disapproval restores a saved pre-approval permission snapshot where available; for older approvals without a snapshot, it removes the identifiable requested grant.
+
+Data safety:
+- This update does not reset or migrate the database and does not erase records.
+- Back up the MariaDB database before replacing application files.
+
+Validation performed in this build:
+- All inline JavaScript blocks passed Node syntax checks.
+- All PHP files passed php -l syntax checks.
+- ZIP archive integrity checked after packaging.
+
+Limitations:
+- A live browser + MariaDB multi-user test cannot be performed in this packaging environment. Test profile/edit/print/delete and approve/disapprove with sample records on the target XAMPP installation before production use.

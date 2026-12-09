@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config\.php|config\.example\.php|common\.php|schema\.sql|README_XAMPP\.txt)$">
+  Require all denied
+</FilesMatch>

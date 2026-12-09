@@ -1,0 +1,9 @@
+Hardware Shop usability update — December 2026
+
+- Removed the sidebar footer text so no technical/code-like footer wording is displayed.
+- Applied Title Case to ordinary text fields and textareas across dynamically-created department forms when users leave a field. Technical fields such as usernames, product codes, barcodes, email, phone, URLs, passwords, search, dates and numeric fields are excluded to preserve their formats.
+- Company logo chooser accepts image/* files, with a preview and clear save instruction. Actual display depends on the image format being supported by the user's browser; PNG/JPG/WebP are the safest choices for cross-browser compatibility. Existing 5 MB limit remains.
+- Added optional product expiry date to product entry/editing and product profile. Dashboard flags expired products and products due to expire within 30 days.
+- Added a Getting started guide on the dashboard for new users.
+
+Checks performed: JavaScript syntax check (Node.js), PHP syntax check (api.php), and ZIP integrity. Browser interaction, uploaded-file compatibility across every image codec, and live database testing were not performed.

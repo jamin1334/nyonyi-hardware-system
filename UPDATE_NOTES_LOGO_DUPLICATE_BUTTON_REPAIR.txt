@@ -1,0 +1,15 @@
+Hardware Shop update — 25 October 2026
+
+Changes in this package:
+- Added the supplied NYONNYI HARDWARE logo as the default company logo when no logo has been configured. It is embedded as PNG data so it works without a separate web URL, and company_logo.png is included for reuse.
+- Added a final duplicate-action cleanup pass to remove repeated button labels within each table row after re-rendering.
+- Improved hover/focus visibility and action spacing.
+- Kept existing department action handlers for edit, profile, delete and print; print handlers target the selected record.
+
+Upgrade safely:
+1. Back up MariaDB and the current application folder.
+2. Replace application files from this package, preserving config.php and the existing database.
+3. Sign in as administrator and check Customization; if a company logo was already configured, that saved logo is retained instead of being overwritten.
+4. Test each department with sample records before live use.
+
+Validation limits: JavaScript/PHP syntax and ZIP integrity can be checked offline, but live MariaDB, browser popup/print behavior, and permission-dependent workflows require testing on the target XAMPP installation.

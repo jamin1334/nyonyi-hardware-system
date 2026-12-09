@@ -1,0 +1,19 @@
+HARDWARE SHOP XAMPP UPDATE — EXPENSE BENEFICIARY & USER ACCOUNT PRINT
+
+Changes in this update:
+1. Expense form now captures the name of the person/business paid and their telephone number.
+2. Expense records show beneficiary name and telephone in the expense history; the expense search can search these fields.
+3. Expense Edit now loads and saves beneficiary name and telephone along with date, category, amount, method, description and notes.
+4. Branded User Account printing now includes the company logo (when configured), company contact details, full name, username, telephone, email, role, status, department access and additional approved actions, plus printed-by/time and footer.
+5. Printed user account records deliberately exclude passwords and password hashes.
+
+Upgrade safety:
+- Back up the existing MariaDB database and application folder before updating.
+- Replace application files only; keep your existing config.php and database.
+- Existing expense records are retained. Old expenses without beneficiary details show “—” / “No phone recorded” until an authorized user edits them.
+- No database reset is required.
+
+Validation performed in this build:
+- All inline JavaScript blocks passed Node.js syntax checks.
+- All PHP files passed php -l syntax checks.
+- Live MariaDB, browser, and multi-user workflow tests must still be run on the target XAMPP computer.

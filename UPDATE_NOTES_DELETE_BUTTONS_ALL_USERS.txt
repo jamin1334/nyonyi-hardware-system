@@ -1,0 +1,9 @@
+DELETE BUTTON VISIBILITY UPDATE
+
+- Delete buttons are now visible to signed-in users in the relevant record tables.
+- Users with approved delete permission can delete records using the existing workflow.
+- Users without that permission are routed to the existing deletion-request process and must provide a reason; the record is not changed until an authorized approver approves the request.
+- Server-side API authorization and stock-reversal safeguards are retained.
+- Restoring deleted items still requires delete permission.
+
+Install: extract this folder into your XAMPP htdocs location as you did with the previous version. Back up your existing project and database first.

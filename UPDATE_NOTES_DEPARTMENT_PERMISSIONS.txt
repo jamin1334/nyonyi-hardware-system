@@ -1,0 +1,22 @@
+Hardware Shop XAMPP — Department Permissions Update
+
+Changes:
+- Added an administrator-managed department permissions matrix in each user account form.
+- Matrix includes Dashboard, Sales & Billing, Products & Stock, Purchases, Customers & Debts, Suppliers, Expenses, Reports, User Accounts, Customization, Backup & Restore, Audit Trails, Returns & Stock Loss, Permission Requests, and Messages.
+- Per department, administrators can set View, Add, Edit, and Delete.
+- Matrix is stored with the user's application-state record and preserved in the MariaDB-backed application state.
+- The server now consults department View permission for page access and checks granular Add/Edit/Delete permission for supported business-record collections.
+- Messages support department Add/View/Edit/Delete permissions, while the sender-only rule remains: a user can edit or delete only messages they sent.
+- Added Dashboard, Audit Trails, Messages, and Report & Print Designer to the permission request feature list.
+- Existing users without a granular matrix continue using their existing role/page-access behavior until an administrator configures a matrix.
+- Administrators retain full access.
+
+Security notes:
+- User-account administration, system configuration, and backup restore remain protected by the existing administrator-only server-side controls. The matrix exposes these departments for controlled visibility/planning, but does not bypass those elevated controls.
+- Always back up the database before upgrading. No database reset is required.
+
+Validation performed:
+- PHP syntax check on api.php passed.
+- JavaScript syntax check on the embedded application script passed.
+- ZIP integrity check performed after packaging.
+- Live MariaDB/browser multi-user workflow testing was not available in this build environment and must be completed on the target XAMPP installation.
